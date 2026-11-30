@@ -15,52 +15,53 @@ understanding of algorithm efficiency and behavior.
 
 
 def bubble_sort(lst):
-    """
-    TODO (Student):
-    Implement Bubble Sort.
-
-    Requirements:
-    - Create a copy of the original list.
-    - Compare adjacent elements.
-    - Swap elements when they are out of order.
-    - Continue until the list is sorted.
-    - Return the sorted list.
-    - Add meaningful comments.
-
-    """
-    pass
-
+    # Create a copy to preserve the original list
+    arr = lst.copy()
+    # Determine the number of elements in the list
+    n = len(arr)
+    # Iterate through the list using an outer loop
+    for i in range(n - 1):
+        # Compare adjacent elements, excluding sorted elements
+        for j in range(n - i - 1):
+            # Swap adjacent elements if they are out of order
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    # Return the sorted list
+    return arr
 
 def merge_sort(lst):
-    """
-    TODO (Student):
-    Implement Merge Sort.
-
-    Requirements:
-    - Use recursion.
-    - Divide the list into smaller halves.
-    - Sort each half recursively.
-    - Merge the sorted halves together.
-    - Return the sorted list.
-    - Add meaningful comments.
-
-    """
-    pass
-
+    # Base Case: A list with zero or one element is already sorted
+    if len(lst) <= 1:
+        return lst.copy()
+    # Determine the midpoint of the list
+    mid = len(lst) // 2
+    # Divide the list into two halves and recursively sort each half
+    left = merge_sort(lst[:mid])
+    right = merge_sort(lst[mid:])
+    # Merge the two sorted halves and return the sorted list
+    return merge(left, right)
 
 def merge(left, right):
-    """
-    TODO (Student):
-    Implement the merge step used by Merge Sort.
-
-    Requirements:
-    - Compare values from the left and right lists.
-    - Build a new sorted result list.
-    - Append any remaining values.
-    - Return the merged sorted list.
-    - Add meaningful comments.
-    """
-    pass
+    # Create an empty list to store the merged elements
+    result = []
+    # Intialize indices for the left and right lists
+    i = 0
+    j = 0
+    # Compare elements while both lists have remaining values
+    while i < len(left) and j < len(right):
+        # Add the smaller elemnt to the result list
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    # Append any remaining elements from the left list
+    result.extend(left[i:])
+    # Append any remaining elements from the right list
+    result.extend(right[j:])
+    # Return the merged sorted list
+    return result
 
 
 def main():
@@ -78,7 +79,18 @@ def main():
     # 5. Clearly label and display all results.
 
     print("\n=== DATASET #1 ===")
-    print("TODO: Create an unsorted dataset and test both sorting algorithms.")
+    # Create an unsorted list representing keyboard prices.
+    dataset1 = [89, 45, 129, 69, 159, 99, 55]
+    # Display the original unsorted list
+    print("Original keyboard prices:", dataset1)
+    # Sort the dataset using Bubble Sort
+    bubble_result1 = bubble_sort(dataset1)
+    print("Bubble Sort Result:", bubble_result1)
+    # Sort the same dataset using Merge Sort
+    merge_result1 = merge_sort(dataset1)
+    print("Merge Sort Result:", merge_result1)
+    # Verify that both algorithm produce the same result
+    print("Results match:", bubble_result1 == merge_result1)
 
     # ===============================
     # TODO (Student): DATASET #2
@@ -91,8 +103,18 @@ def main():
     # 4. Compare the results.
 
     print("\n=== DATASET #2 ===")
-    print("TODO: Create a second dataset and compare sorting results.")
-
+    # Create an unsorted list representing keyboard key counts
+    dataset2 = [108, 61, 87, 104, 68, 98, 75, 84]
+    # Display the original unsorted list
+    print("Original Keyboard Key Counts:", dataset2)
+    # Sort the dataset using Bubble Sort
+    bubble_result2 = bubble_sort(dataset2)
+    print("Bubble Sort Result:", bubble_result2)
+    # Sort the same dataset using Merge Sort
+    merge_result2 = merge_sort(dataset2)
+    print("Merge Sort Result:", merge_result2)
+    # Compare the results of both sorting algorithms
+    print("Results match:", bubble_result2 == merge_result2)
     # ===============================
     # TODO (Student): EDGE CASES
     # ===============================
@@ -109,7 +131,34 @@ def main():
     # Explain what happens in each case.
 
     print("\n=== EDGE CASE TESTS ===")
-    print("TODO: Demonstrate and explain edge cases.")
+    print("\n=== EDGE CASE #1: NO AVAILABLE INVENTORY ===")
+    # Simulate a product category with no available keyboards
+    empty_inventory = []
+    print("Original Inventory:", empty_inventory)
+    print("Bubble Sort result:", bubble_sort(empty_inventory))
+    print("Merge Sort result:", merge_sort(empty_inventory))
+
+    print("Explanation: both algorithms handle an empty inventory without errors.")
+
+    print("\n=== EDGE CASE #2: IDENTICAL PRODUCT PRICES ===")
+    # Simulate different keyboard models with identical prices
+    duplicate_prices = [89, 45, 89, 129, 45, 69, 129]
+    print("Original Prices:", duplicate_prices)
+    print("Bubble Sort result:", bubble_sort(duplicate_prices))
+    print("Merge Sort result:", merge_sort(duplicate_prices))
+
+    print("Explanation: Both algorithms preserve duplicate prices while sorting.")
+
+    print("\n=== EDGE CASE #3: CHANGING SORT PREFERENCE ===")
+    # Simulate keyboard prices previously sorted in descending order
+    descending_prices = [159, 129, 99, 89, 69, 55, 45]
+    print("Original Prices:", descending_prices)
+    print("Bubble Sort result:", bubble_sort(descending_prices))
+    print("Merge Sort result:", merge_sort(descending_prices))
+
+    print("Explanation: Both algorithms rearrange prices into ascending order.")
+
+
 
 
 
