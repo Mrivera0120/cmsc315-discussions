@@ -158,10 +158,5 @@ def main():
 
     print("Explanation: Both algorithms rearrange prices into ascending order.")
 
-
-
-
-
-
 if __name__ == "__main__":
     main()
